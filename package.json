@@ -1,0 +1,47 @@
+{
+  "name": "dsh-plugin-bili-whale",
+  "version": "0.3.0",
+  "description": "DeepSeek Harness B站自主浏览伴侣插件：独立账号按作息浏览 B 站，全时间轴抽帧视觉分析与音轨转写，支持 B 站私信与 AstrBot 桥接定向分享及多轮交流。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "bilibili",
+    "whale",
+    "companion",
+    "dm"
+  ],
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "vendor",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": "^22.13.0 || >=23.4.0"
+  },
+  "license": "MIT"
+}
